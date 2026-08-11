@@ -5,7 +5,7 @@
   src:
     local("Optimo Thin"),
     local("Optimo-Thin"),
-    url(https://thoughtspot.github.io/latest/whats-new/font/Plain-Thin.woff) format("woff");
+    url(../font/Plain-Thin.woff) format("woff");
 }
 
 @font-face {
@@ -15,7 +15,7 @@
   src:
     local("Optimo Medium"),
     local("Optimo-Medium"),
-    url(https://thoughtspot.github.io/latest/whats-new/font/Plain-Medium.woff) format("woff");
+    url(../font/Plain-Medium.woff) format("woff");
 }
 
 @font-face {
@@ -25,7 +25,7 @@
   src:
     local("Optimo-Medium-Italic"),
     local("Optimo-Medium-Italic"),
-    url(https://thoughtspot.github.io/latest/whats-new/font/Plain-MediumIta.woff) format("woff");
+    url(../font/Plain-MediumIta.woff) format("woff");
 }
 
 @font-face {
@@ -35,7 +35,7 @@
   src:
     local("Optimo Italic"),
     local("Optimo-Italic"),
-    url(https://thoughtspot.github.io/latest/whats-new/font/Plain-RegularIta.woff) format("woff");
+    url(../font/Plain-RegularIta.woff) format("woff");
 }
 
 /* @font-face {
@@ -55,5 +55,5 @@
   src:
     local("Optimo-Bold"),
     local("Optimo-Bold"),
-    url(https://thoughtspot.github.io/latest/whats-new/font/Plain-Bold.woff) format("woff");
+    url(../font/Plain-Bold.woff) format("woff");
 }

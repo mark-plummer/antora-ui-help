@@ -1,6 +1,9 @@
     {{!-- Add additional meta tags here --}}
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 {{#unless (eq page.attributes.noindex undefined)}}
-<meta name="robots" content="noindex"/>
 {{/unless}}
+<meta name="robots" content="noindex, nofollow" />
+<meta name="robots" content="noindex">
+<meta name="googlebot" content="noindex">
 <link rel="icon" href="{{{uiRootPath}}}/img/favicon.ico" type="image/x-icon">
+

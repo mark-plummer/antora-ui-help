@@ -1,3 +1,8 @@
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 99px; /* changed 9/27 to fix anchor links */
+}
+
 .doc-help {
   color: var(--doc-font-color);
   font-size: var(--doc-font-size);
@@ -292,6 +297,56 @@
   border-radius: 5px;
   position: relative;
   top: -1px; */
+}
+
+.badge-spotter3 {
+  display: inline-block;
+  background-color: #f5f5f5;
+  color: #8c62f5;
+  border: 1px solid #8c62f5;
+  font-size: 9px;
+  margin-left: 1px;
+  position: relative;
+  top: -2.4px;
+  border-radius: 5px;
+  font-weight: 800;
+  vertical-align: top;
+  padding-top: 4.5px;
+  /*   display: inline-block;
+  min-width: 10px;
+  padding: 3px 7px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  color: #ebebeb;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+  background-color: #373BB1;
+  border-radius: 5px;
+  position: relative;
+  top: -1px; */
+}
+
+.badge-early-access-spotter3 {
+  display: inline-block;
+  background-color: transparent;
+  color: #8c62f5;
+  border: 1px solid #8c62f5;
+  font-size: 13px;
+  position: relative;
+  padding-top: 3.5px;
+  padding-bottom: 2.5px;
+  /* font-weight: 800; */
+  /* vertical-align: top; */
+  /* margin-left: 7px; */
+  /* padding-bottom: 3px; */
+  /* padding-top: 4.5px; */
+  padding-left: 5px;
+  padding-right: 5px;
+  top: -1px;
+  border-radius: 6px;
+  font-style: normal;
 }
 
 @media screen and (min-width: 1024px) {
@@ -1210,6 +1265,11 @@ li::marker {
   margin-top: -0.2em;
 }
 
+.bordered img {
+  border: 1px solid #c1c3c7;
+  box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+}
+
 #preamble .abstract blockquote {
   background: var(--abstract-background);
   border-left: 5px solid var(--abstract-border-color);
@@ -1890,3 +1950,420 @@ td {
 /* END: Privileges table in security-matrix.md */
 
 /* https://css-tricks.com/rotated-table-column-headers/ */
+
+/* badges and labels - begin */
+
+.label-dep-whats-new {
+  background-color: #909090;
+  /* border: 1px solid #909090; */
+  font-weight: 500;
+  font-size: 15px;
+  color: #fff;
+  margin-left: 1px;
+  position: relative;
+  top: -1px;
+  vertical-align: middle;
+  padding-top: 5px;
+  padding-left: 10px;
+  padding-right: 10px;
+  padding-bottom: 4px;
+  border-radius: 20px;
+}
+
+.badge-beta {
+  display: inline-block;
+  color: #fff;
+  font-size: 13px;
+  position: relative;
+  /* font-weight: 800; */
+  /* vertical-align: top; */
+  /* margin-left: 7px; */
+  padding-bottom: 3px;
+  padding-top: 4.5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  top: -1px;
+  border-radius: 6px;
+  background-color: #06bf7f;
+  font-style: normal;
+}
+
+.badge-early-access {
+  display: inline-block;
+  color: #fff;
+  font-size: 13px;
+  position: relative;
+  /* font-weight: 800; */
+  /* vertical-align: top; */
+  /* margin-left: 7px; */
+  padding-bottom: 3px;
+  padding-top: 4.5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  top: -1px;
+  border-radius: 6px;
+  border: none;
+  background-color: #8c62f5;
+  font-style: normal;
+}
+
+.tippy-box {
+  font-size: 12px;
+  font-weight: lighter;
+  background-color: #777;
+  border-radius: 7px;
+}
+
+/* Left placement tooltip arrow (arrow will be on right side of tooltip) */
+.tippy-arrow {
+  color: #777; /* your color here */
+}
+
+.badge-outlined.badge-secondary {
+  color: #333;
+  font-weight: 500;
+  font-size: 15px;
+  background-color: transparent;
+  background-image: none;
+  border-radius: 5px;
+  border: 1px solid #333;
+}
+
+.badge-private-preview {
+  display: inline-block;
+  color: #fff;
+  font-size: 13px;
+  position: relative;
+  /* font-weight: 800; */
+  /* vertical-align: top; */
+  /* margin-left: 7px; */
+  padding-bottom: 3px;
+  padding-top: 4.5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  top: -1px;
+  border-radius: 6px;
+  border: none;
+  background-color: #2770ef;
+  font-style: normal;
+}
+
+a.badge.badge-early-access {
+  color: #fff;
+}
+
+a.badge.badge-private-preview {
+  color: #fff;
+}
+
+.badge-beta-relnotes {
+  display: inline-block;
+  color: #fff;
+  font-size: 13px;
+  position: relative;
+  /* font-weight: 800; */
+  /* vertical-align: top; */
+  /* margin-left: 7px; */
+  padding-bottom: 3px;
+  padding-top: 4.5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  top: -1px;
+  border-radius: 6px;
+  background-color: #06bf7f;
+  font-style: normal;
+}
+
+.badge-early-access-relnotes {
+  display: inline-block;
+  color: #fff;
+  font-size: 13px;
+  position: relative;
+  /* font-weight: 800; */
+  /* vertical-align: top; */
+  /* margin-left: 7px; */
+  padding-bottom: 3px;
+  padding-top: 4.5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  top: -1px;
+  border-radius: 6px;
+  background-color: #8c62f5;
+  font-style: normal;
+}
+
+.badge-private-preview-relnotes {
+  display: inline-block;
+  color: #fff;
+  font-size: 13px;
+  position: relative;
+  /* font-weight: 800; */
+  /* vertical-align: top; */
+  /* margin-left: 7px; */
+  padding-bottom: 3px;
+  padding-top: 4.5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  top: -1px;
+  border-radius: 6px;
+  background-color: #2770ef;
+  font-style: normal;
+}
+
+.badge-beta-whats-new {
+  display: inline-block;
+  color: #fff;
+  font-size: 13px;
+  position: relative;
+  /* font-weight: 800; */
+  /* vertical-align: top; */
+  /* margin-left: 7px; */
+  padding-bottom: 3px;
+  padding-top: 4.5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  top: -1px;
+  border-radius: 6px;
+  background-color: #06bf7f;
+  font-style: normal;
+}
+
+.badge-early-access-whats-new {
+  display: inline-block;
+  color: #fff;
+  font-size: 13px;
+  position: relative;
+  /* font-weight: 800; */
+  /* vertical-align: top; */
+  /* margin-left: 7px; */
+  padding-bottom: 3px;
+  padding-top: 4.5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  top: -1px;
+  border-radius: 6px;
+  background-color: #8c62f5;
+  font-style: normal;
+}
+
+.badge-private-preview-whats-new {
+  display: inline-block;
+  color: #fff;
+  font-size: 13px;
+  position: relative;
+  /* font-weight: 800; */
+  /* vertical-align: top; */
+  /* margin-left: 7px; */
+  padding-bottom: 3px;
+  padding-top: 4.5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  top: -1px;
+  border-radius: 6px;
+  background-color: #2770ef;
+  font-style: normal;
+}
+
+.badge-snippet {
+  display: inline-block;
+  min-width: 10px;
+  padding: 3px 7px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1;
+  color: #fff;
+  margin-top: 3px;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: baseline;
+  background-color: #777;
+  border-radius: 10px;
+}
+
+.badge-update-snippet {
+  display: inline-block;
+  background-color: #a35dff;
+  color: #fff;
+  font-size: 9px;
+  margin-left: 1px;
+  position: relative;
+  top: -0.5px;
+  border-radius: 5px;
+  font-weight: 800;
+  vertical-align: top;
+  padding-top: 4px;
+  /*   display: inline-block;
+  min-width: 10px;
+  padding: 3px 7px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  color: #ebebeb;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+  background-color: #373BB1;
+  border-radius: 5px;
+  position: relative;
+  top: -1px; */
+}
+
+/* .badge-update-whats-new {
+  display: inline-block;
+  color: #fff;
+  font-size: 12px;
+  margin-left: 1px;
+  position: relative;
+  /* font-weight: 800; */
+/* vertical-align: top;
+  padding-bottom: 4px;
+  padding-top: 4px;
+  padding-left: 10px;
+  padding-right: 10px;
+  top: -1px;
+  border-radius: 20px;
+  background-color: #56d3a8;
+} */
+
+.badge-update-note-early-access {
+  display: inline-block;
+  color: #fff;
+  font-size: 13px;
+  position: relative;
+  /* font-weight: 800; */
+  /* vertical-align: top; */
+  /* margin-left: 7px; */
+  padding-bottom: 3px;
+  padding-top: 4.5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  top: -1px;
+  border-radius: 6px;
+  background-color: #8c62f5;
+}
+
+.badge-update-whats-new-beta {
+  display: inline-block;
+  color: #fff;
+  font-size: 13px;
+  position: relative;
+  /* font-weight: 800; */
+  /* vertical-align: top; */
+  /* margin-left: 7px; */
+  padding-bottom: 3px;
+  padding-top: 4.5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  top: -1px;
+  border-radius: 6px;
+  background-color: #06bf7f;
+}
+
+.badge-update-whats-new-beta-version {
+  display: inline-block;
+  color: #fff;
+  font-size: 13px;
+  position: relative;
+  /* font-weight: 800; */
+  /* vertical-align: top; */
+  margin-left: 7px;
+  padding-bottom: 3px;
+  padding-top: 4.5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  top: -0.5px;
+  border-radius: 6px;
+  background-color: #06bf7f;
+}
+
+.badge-update-whats-new-beta-note {
+  display: inline-block;
+  color: #fff;
+  font-size: 13px;
+  position: relative;
+  /* font-weight: 800; */
+  /* vertical-align: top; */
+  /* margin-left: 7px; */
+  padding-bottom: 3px;
+  padding-top: 4.5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  /* top: -0.5px; */
+  border-radius: 6px;
+  background-color: #06bf7f;
+}
+
+.badge-update-whats-new-la {
+  display: inline-block;
+  color: #fff;
+  font-size: 13px;
+  position: relative;
+  /* font-weight: 800; */
+  /* vertical-align: top; */
+  margin-left: 7px;
+  padding-bottom: 3px;
+  padding-top: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  top: -1px;
+  border-radius: 6px;
+  background-color: #a5acb9;
+}
+
+.badge-new {
+  display: inline-block;
+  background-color: #00aeef;
+  color: #f0f8ff;
+  font-size: 9px;
+  margin-left: 0.5px;
+  position: relative;
+  top: 0;
+  border-radius: 5px;
+  font-weight: 800;
+  vertical-align: top;
+  padding-top: 4px;
+  /*   display: inline-block;
+  min-width: 10px;
+  padding: 3px 7px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  color: #ebebeb;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+  background-color: #373BB1;
+  border-radius: 5px;
+  position: relative;
+  top: -1px; */
+}
+
+.doc-snippet .badge-dep {
+  display: inline-block;
+  background-color: #ff595a;
+  color: #fff;
+  font-size: 9px;
+  margin-left: 1px;
+  position: relative;
+  top: 2px;
+  border-radius: 9px;
+  font-weight: 800;
+  vertical-align: top;
+  padding-top: 4px;
+  /*   display: inline-block;
+  min-width: 10px;
+  padding: 3px 7px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  color: #ebebeb;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+  background-color: #373BB1;
+  border-radius: 5px;
+  position: relative;
+  top: -1px; */
+}
+
+/* badges and labels - end */

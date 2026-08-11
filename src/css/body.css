@@ -1,0 +1,10 @@
+@media screen and (min-width: 1024px) {
+  .body {
+    display: flex;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 99px; /* changed 9/27 to fix anchor links */
+}
