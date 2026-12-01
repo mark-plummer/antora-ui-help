@@ -265,3 +265,35 @@
 }
 
 /* ss360 css - end */
+
+/* hide the Cmd+K / Ctrl+K hint in the Algolia search box (shortcut is not supported here) */
+.algolia_docs .algolia_search_wrapper .search_wrapper form::after,
+.algolia_docs .algolia_search_wrapper.inline .search_wrapper form::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* narrow windows: stretch the Algolia search box so its right edge lines up with the article text
+   (the article has 17px of side padding). Overrides the external algolia_search.bundled.js styles
+   (max-width: 100vw - 130px, 10px side padding, 100vw-wide input). Uses % rather than vw so a
+   scrollbar can't throw the alignment off. */
+@media screen and (max-width: 1023px) {
+  body.algolia_docs .navbar-menu-pendo,
+  body.algolia_docs .navbar-end,
+  body.algolia_docs .navbar-item.search {
+    width: 100% !important;
+  }
+
+  body.algolia_docs .algolia_search_wrapper.inline.algolia_docs.header_algolia_search {
+    width: calc(100% - 17px) !important;
+    max-width: calc(100% - 17px) !important;
+    padding-right: 0 !important;
+  }
+
+  body.algolia_docs .algolia_search_wrapper.inline.algolia_docs.header_algolia_search .search_wrapper,
+  body.algolia_docs .algolia_search_wrapper.inline.algolia_docs.header_algolia_search .ais-SearchBox,
+  body.algolia_docs .algolia_search_wrapper.inline.algolia_docs.header_algolia_search .ais-SearchBox-form,
+  body.algolia_docs .algolia_search_wrapper.inline.algolia_docs.header_algolia_search .ais-SearchBox-input {
+    width: 100% !important;
+  }
+}

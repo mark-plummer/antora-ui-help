@@ -1988,6 +1988,23 @@ td {
   font-style: normal;
 }
 
+.badge-ga {
+  display: inline-block;
+  color: #fff;
+  font-size: 13px;
+  position: relative;
+  font-weight: 400;
+  padding-bottom: 3px;
+  padding-top: 3px;
+  padding-left: 5px;
+  padding-right: 5px;
+  top: -1px;
+  border-radius: 6px;
+  border: none;
+  background-color: #346dc9;
+  font-style: normal;
+}
+
 .badge-early-access {
   display: inline-block;
   color: #fff;
@@ -2089,6 +2106,22 @@ a.badge.badge-private-preview {
   top: -1px;
   border-radius: 6px;
   background-color: #8c62f5;
+  font-style: normal;
+}
+
+.badge-ga-relnotes {
+  display: inline-block;
+  color: #fff;
+  font-size: 13px;
+  position: relative;
+  font-weight: 400;
+  padding-bottom: 3px;
+  padding-top: 3px;
+  padding-left: 5px;
+  padding-right: 5px;
+  top: -2.9px;
+  border-radius: 6px;
+  background-color: #346dc9;
   font-style: normal;
 }
 

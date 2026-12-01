@@ -1,0 +1,20 @@
+<script>
+  /* Color scheme handoff from the ThoughtSpot app (SCAL-344630).
+     The app appends ?color-scheme=light|dark to the Help iframe URL. Keep the value in
+     sessionStorage so links clicked inside the frame stay in the same scheme. Only the
+     values light and dark are valid. Runs in <head> so the first paint is already correct. */
+  (function () {
+    var scheme = null;
+    try {
+      var m = /[?&]color-scheme=(light|dark)(?:&|#|$)/.exec(window.location.search ? window.location.search : '');
+      if (m) {
+        scheme = m[1];
+        try { window.sessionStorage.setItem('color-scheme', scheme); } catch (e) {}
+      } else {
+        try { scheme = window.sessionStorage.getItem('color-scheme'); } catch (e) {}
+      }
+    } catch (e) {}
+    if (scheme !== 'dark') scheme = 'light';
+    document.documentElement.setAttribute('data-color-scheme', scheme);
+  })();
+</script>

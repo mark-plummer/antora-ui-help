@@ -1,0 +1,237 @@
+/* Dark color scheme (SCAL-344630).
+   Activated by <html data-color-scheme="dark">, set in partials/head-color-scheme.hbs from the
+   ?color-scheme= param the ThoughtSpot app passes to the in-product Help iframe.
+   Step 1: remap the shared CSS variables. Step 2 (below): override hard-coded colors. */
+
+:root[data-color-scheme="dark"] {
+  color-scheme: dark;
+
+  /* base */
+  --body-background: #1b1c1f;
+  --body-font-color: #e3e4e8;
+  --panel-background: #232428;
+  --panel-border-color: #3a3c42;
+  --scrollbar-thumb-color: #55575e;
+
+  /* navbar */
+  --navbar-button-background: #232428;
+  --navbar-button-border-color: var(--panel-border-color);
+  --navbar-menu-border-color: var(--panel-border-color);
+  --navbar_hover-background: #4e55fd;
+  --navbar-menu_hover-background: #2c2d32;
+
+  /* nav */
+  --nav-background: var(--panel-background);
+  --nav-border-color: #3a3c42;
+  --nav-heading-font-color: #d0d1d6;
+  --nav-muted-color: #a3a5ad;
+  --nav-panel-divider-color: var(--panel-border-color);
+  --nav-secondary-background: #2a2b30;
+
+  /* toolbar */
+  --toolbar-font-color: #a3a5ad;
+  --toolbar-muted-color: #8a8c94;
+  --page-version-menu-background: #2a2b30;
+  --page-version-missing-font-color: #8a8c94;
+
+  /* admonitions */
+  --caution-color: #b45cb0;
+  --important-color: #e5605f;
+  --note-color: #4a96ef;
+  --tip-color: #4fbb54;
+  --warning-color: #e8932a;
+
+  /* doc */
+  --doc-font-color: #d6d7dc;
+  --heading-font-color: #f2f3f5;
+  --link-font-color: #7db4f5;
+  --link_hover-font-color: #a6cdfa;
+  --abstract-background: #2a2b30;
+  --abstract-font-color: #c4c5cb;
+  --caption-font-color: #a3a5ad;
+  --example-background: #232428;
+  --example-border-color: #5d5f66;
+  --kbd-border-color: #55575e;
+  --pre-annotation-font-color: #8a8c94;
+  --quote-border-color: #5d5f66;
+  --quote-font-color: #a3a5ad;
+  --quote-attribution-font-color: #8a8c94;
+  --sidebar-background: #2a2b30;
+  --table-footer-background: linear-gradient(to bottom, #2a2b30 0%, #1b1c1f 100%);
+
+  /* footer */
+  --footer-background: #232428;
+  --footer-font-color: #a3a5ad;
+  --footer-link-font-color: #e3e4e8;
+
+  /* vars-extra */
+  --color-text: #d6d7dc;
+  --color-muted: #a3a5ad;
+  --color-border: #3a3c42;
+  --color-border-table: #3a3c42;
+  --color-shade: #232428;
+
+  /* admonition backgrounds */
+  --dark-admon-caution: #2e2340;
+  --dark-admon-important: #2a2440;
+  --dark-admon-note: #1f2c45;
+  --dark-admon-tip: #1b3329;
+  --dark-admon-warning: #40202a;
+  --dark-admon-caution-bg: #3b3320;
+}
+
+/* ---- Step 2: hard-coded colors that the variables don't reach ---- */
+/* headings */
+[data-color-scheme="dark"] .doc h1,
+[data-color-scheme="dark"] .doc h2,
+[data-color-scheme="dark"] .doc h3,
+[data-color-scheme="dark"] .doc h4,
+[data-color-scheme="dark"] .doc h5,
+[data-color-scheme="dark"] .doc h6,
+[data-color-scheme="dark"] .doc-home h1,
+[data-color-scheme="dark"] .doc-home h2,
+[data-color-scheme="dark"] .doc-home h3,
+[data-color-scheme="dark"] .doc-home h4,
+[data-color-scheme="dark"] .doc-home h5,
+[data-color-scheme="dark"] .doc-home h6 {
+  color: var(--heading-font-color);
+}
+
+/* admonitions (note: the "caution" class is yellow in the light scheme, "important" is purple) */
+[data-color-scheme="dark"] .doc .admonitionblock.caution > table { background-color: var(--dark-admon-caution-bg); }
+
+[data-color-scheme="dark"] .doc .admonitionblock.important > table { background-color: var(--dark-admon-important); }
+
+[data-color-scheme="dark"] .doc .admonitionblock.note > table { background-color: var(--dark-admon-note); }
+
+[data-color-scheme="dark"] .doc .admonitionblock.tip > table { background-color: var(--dark-admon-tip); }
+
+[data-color-scheme="dark"] .doc .admonitionblock.warning > table { background-color: var(--dark-admon-warning); }
+
+[data-color-scheme="dark"] .doc .admonitionblock p,
+[data-color-scheme="dark"] .doc .admonitionblock td.content {
+  color: var(--doc-font-color);
+}
+
+/* header / navbar / search */
+[data-color-scheme="dark"] .navbar {
+  background: var(--body-background);
+}
+
+[data-color-scheme="dark"] .navbar-menu,
+[data-color-scheme="dark"] .navbar-dropdown {
+  background: var(--panel-background);
+}
+
+[data-color-scheme="dark"] .navbar-dropdown a.navbar-item:hover {
+  background: var(--navbar-menu_hover-background);
+}
+
+[data-color-scheme="dark"] .navbar-item.search input,
+[data-color-scheme="dark"] .navbar input[type="search"],
+[data-color-scheme="dark"] .navbar input[type="text"] {
+  background-color: var(--panel-background);
+  color: var(--body-font-color);
+}
+
+/* table, example, sidebar blocks */
+[data-color-scheme="dark"] .doc-home .columns .box {
+  background-color: var(--panel-background);
+  border-color: var(--panel-border-color);
+}
+
+[data-color-scheme="dark"] .doc-home .sidebarblock {
+  background: var(--sidebar-background);
+}
+
+/* landing-page cards and buttons */
+[data-color-scheme="dark"] .columns .box,
+[data-color-scheme="dark"] .columns .box-button {
+  background-color: var(--panel-background);
+  border-color: var(--panel-border-color);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+[data-color-scheme="dark"] .box-button:hover {
+  background-color: #f3a22f;
+  color: #191919;
+}
+
+[data-color-scheme="dark"] .columns .box h2,
+[data-color-scheme="dark"] .columns .box h3 {
+  color: var(--heading-font-color);
+}
+
+[data-color-scheme="dark"] .label-dep {
+  background-color: transparent;
+}
+
+[data-color-scheme="dark"] .tooltip .tooltiptext {
+  background-color: #2c2d32;
+  color: var(--body-font-color);
+}
+
+[data-color-scheme="dark"] .columns .box p,
+[data-color-scheme="dark"] .columns .box li {
+  color: var(--doc-font-color);
+}
+
+/* accordions (accordion-js) and modals */
+[data-color-scheme="dark"] .ac,
+[data-color-scheme="dark"] .accordion-container {
+  background-color: var(--panel-background);
+  border-color: var(--panel-border-color);
+  color: var(--doc-font-color);
+}
+
+[data-color-scheme="dark"] .ac .ac-header,
+[data-color-scheme="dark"] .ac .ac-trigger,
+[data-color-scheme="dark"] .ac .ac-text {
+  color: var(--heading-font-color);
+  background-color: transparent;
+}
+
+[data-color-scheme="dark"] .ac .ac-panel,
+[data-color-scheme="dark"] .ac .ac-panel p {
+  color: var(--doc-font-color);
+}
+
+[data-color-scheme="dark"] .modal-inner {
+  background: var(--panel-background);
+  color: var(--doc-font-color);
+}
+
+/* Algolia search results (styles come from the external algolia_search.bundled.js) */
+[data-color-scheme="dark"] .algolia_search_wrapper .hits_parent_container {
+  background-color: var(--panel-background) !important;
+  color: var(--doc-font-color) !important;
+  border-color: var(--panel-border-color) !important;
+}
+
+[data-color-scheme="dark"] .algolia_search_wrapper .hits_parent_container h2,
+[data-color-scheme="dark"] .algolia_search_wrapper .hits_parent_container h3,
+[data-color-scheme="dark"] .algolia_search_wrapper .hits_parent_container a,
+[data-color-scheme="dark"] .algolia_search_wrapper .hits_parent_container .ais-Hits {
+  color: var(--doc-font-color) !important;
+}
+
+[data-color-scheme="dark"] .algolia_search_wrapper .hits_parent_container .tag {
+  background-color: #34364a !important;
+  color: #c9cbe0 !important;
+}
+
+[data-color-scheme="dark"] .algolia_search_wrapper .hits_parent_container a:hover {
+  background-color: var(--navbar-menu_hover-background) !important;
+}
+
+/* left nav: the title link uses the brand blue, which is too dark on a dark background */
+[data-color-scheme="dark"] .nav-menu .title a {
+  color: var(--link-font-color);
+}
+
+/* body: the base rule is a literal/var fallback pair that the bundle minifier collapses to the literal,
+   so set the dark page colors explicitly */
+[data-color-scheme="dark"] body {
+  background: var(--body-background);
+  color: var(--body-font-color);
+}

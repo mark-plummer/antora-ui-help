@@ -1,6 +1,10 @@
 <!-- <link rel="stylesheet" href="{{{uiRootPath}}}/css/site.css"> -->
 <!-- <link rel="stylesheet" href="{{{uiRootPath}}}/css/site-extra.css"> -->
+{{#if env.UI_CSS_FROM_BUNDLE}}
+<link rel="stylesheet" type="text/css" href="{{{uiRootPath}}}/css/site.css">
+{{else}}
 <link rel="stylesheet" type="text/css" href="https://help-cloud.vercel.app/_/css/site.css">
+{{/if}}
 <!-- <link rel="stylesheet" href="{{{uiRootPath}}}/css/site.css"> -->
     <link rel="stylesheet" href="https://unpkg.com/accordion-js@3.3.1/dist/accordion.min.css">
 <!-- old algolia - start <link rel="stylesheet" href="{{uiRootPath}}/css/vendor/docsearch.min.css
