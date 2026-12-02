@@ -65,9 +65,14 @@
   --z-index-footer: 2;
   --z-index-nav: 1;
   --navbar-menu_hover-background: var(--color-smoke-50);
+  /* used by ported components (admonition caption, popup-modal close hover) */
+  --caption-font-style: italic;
+  --nav-item-hover-background: rgba(0, 0, 0, 0.08);
   /* dimensions and positioning */
   --navbar-height: calc(63 / var(--rem-base) * 1rem);
   --toolbar-height: calc(45 / var(--rem-base) * 1rem);
+  /* white space left above an anchor target when a link to it scrolls the page (see scroll-padding-top in doc.css) */
+  --anchor-scroll-gap: 1.25rem;
 
   /* container - added from centered default ui */
   --width-container: 80rem;

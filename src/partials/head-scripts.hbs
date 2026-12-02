@@ -1,6 +1,17 @@
 {{#if (eq env.FORCE_HTTPS 'true')}}
 <script>(function (l, p) { if (l.protocol !== p) l.protocol = p })(location, 'https:')</script>
 {{/if}}
+<script>
+  // Version-root pages (e.g. /cloud/26.12.0.cl) can be served without a trailing slash, which makes the content's relative
+  // paths (_images/..., xref links) resolve one folder too high and 404. Add the slash before they are resolved (this
+  // script runs in the head, ahead of the body). Only a last path segment that looks like a version number is touched.
+  (function () {
+    var path = location.pathname
+    if (/\/\d+(\.\d+)+(\.[a-z]+)?$/.test(path) && window.history && history.replaceState) {
+      history.replaceState(history.state, '', path + '/' + location.search + location.hash)
+    }
+  })()
+</script>
 <!--
     {{#if env.OPTANON_SCRIPT_URL}} -->
 <!--      jquery is also loaded in the footer, don't load it twice.-->
@@ -50,15 +61,36 @@
 
 	// console.log('cookie', getCookie('help_history'), homePage);
 
-	if (getCookie('help_history') && homePage) {
-		// console.log('useCookie', getCookie('help_history'));
-		window.location = getCookie('help_history');
-	} else if (!homePage) {
-		setCookie('help_history', window.location.href, 1);
-		// console.log('setCookie', window.location.href, getCookie('help_history'));
-	} else if (homePage) {
-		// console.log('eraseCookie');
-		eraseCookie('help_history');
+	// "Help history" remembers the last page for the in-product Help window, which is an iframe in the ThoughtSpot app.
+	// It is skipped everywhere else (docs site, staging, a normal tab): there it redirected valid navigation back to
+	// an earlier page, e.g. a visit to the version landing page sent every later 3-segment page back to it.
+	var inProductFrame = true;
+	try { inProductFrame = window.self !== window.top; } catch (e) { inProductFrame = true; }
+
+	// A saved page is only restored if it is in the same component and version (e.g. cloud/26.12.0.cl) as the page being
+	// loaded. The cookie lasts a day, so without this a leftover from an older version (26.11.0.cl) overrode the version
+	// the app asked for. A saved URL that is not a page under this version (e.g. /cloud/notes) is discarded too.
+	function savedPageIsSameVersion(savedUrl) {
+		try {
+			var saved = new URL(savedUrl, window.location.href).pathname.split('/').filter(Boolean);
+			return saved.length > 2 && saved[0] === splitPath[0] && saved[1] === splitPath[1];
+		} catch (e) {
+			return false;
+		}
+	}
+
+	if (inProductFrame) {
+		var savedPage = getCookie('help_history');
+		if (savedPage && homePage && savedPageIsSameVersion(savedPage)) {
+			// console.log('useCookie', savedPage);
+			window.location = savedPage;
+		} else if (!homePage) {
+			setCookie('help_history', window.location.href, 1);
+			// console.log('setCookie', window.location.href, getCookie('help_history'));
+		} else if (homePage) {
+			// console.log('eraseCookie');
+			eraseCookie('help_history');
+		}
 	}
 
 	window.addEventListener('message', (event) => {
@@ -140,3 +172,5 @@
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 <!-- <script src="https://thoughtspot.github.io/js/index.js"></script> -->
+<!-- FAQ, popup-modal and [tabs] behavior (see antora-ui.yml). defer: runs after the page content has been parsed. -->
+<script defer src="{{{uiRootPath}}}/js/components.js"></script>

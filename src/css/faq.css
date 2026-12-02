@@ -1,0 +1,66 @@
+/* Ported from antora-ui-default (src/css/faq.css) so the in-product Help matches the main docs site.
+   Dark-scheme overrides for these rules live in dark.src.css ("Ported components"). */
+
+.faq {
+  margin-top: 1.5rem;
+}
+
+.faq .dlist dl {
+  margin: 0;
+  border-bottom: 1px solid #d2d2d7;
+}
+
+.faq .dlist dd + dt {
+  margin-top: 0;
+}
+
+.faq .dlist dt {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 0;
+  border-top: 1px solid #d2d2d7;
+  cursor: pointer;
+  font-size: calc(16 / var(--rem-base) * 1rem);
+  font-weight: var(--body-font-weight-bold);
+  font-style: normal;
+  color: #4a4a4a;
+  user-select: none;
+  list-style: none;
+}
+
+.faq .dlist dt::after {
+  content: "";
+  flex-shrink: 0;
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid #1d1d1f;
+  border-bottom: 2px solid #1d1d1f;
+  transform: scaleY(1) rotate(45deg) translate(-2px, -2px);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.faq .dlist dt[aria-expanded="true"]::after {
+  transform: scaleY(-1) rotate(45deg) translate(-2px, -2px);
+}
+
+.faq .dlist dd {
+  margin: 0;
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.35s ease;
+}
+
+.faq .dlist dd > :last-child {
+  padding-bottom: 20px;
+  margin-bottom: 0;
+}
+
+.faq .dlist dd p {
+  color: #6e6e73;
+  font-size: calc(15 / var(--rem-base) * 1rem);
+  line-height: 1.6;
+  margin-top: 0;
+}

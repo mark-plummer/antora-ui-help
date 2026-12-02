@@ -1,6 +1,7 @@
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 99px; /* changed 9/27 to fix anchor links */
+  /* room for the fixed navbar + toolbar, plus a little white space above the anchor target */
+  scroll-padding-top: calc(var(--navbar-height) + var(--toolbar-height) + var(--anchor-scroll-gap));
 }
 
 .doc-help {
@@ -583,6 +584,7 @@ h1.page + aside.toc.embedded {
 .doc .imageblock,
 .doc .listingblock,
 .doc .literalblock,
+.doc .tabs,
 .doc .sidebarblock,
 .doc .verseblock,
 .doc .quoteblock,
@@ -879,23 +881,12 @@ li::marker {
 */
 /* comm columns -end */
 
-.doc .admonitionblock {
-  margin-top: 1rem;
-}
-
 .doc-snippet .admonitionblock {
   margin-top: 1rem;
 }
 
 .doc-home .admonitionblock {
   margin-top: 1rem;
-}
-
-.doc .admonitionblock > table,
-.doc .admonitionblock > table > tbody,
-.doc .admonitionblock > table > tbody > tr > td {
-  display: block;
-  padding-left: 2px; /* for new all-in-one note */
 }
 
 .doc-home .admonitionblock > table,
@@ -905,34 +896,14 @@ li::marker {
   padding-left: 2px; /* for new all-in-one note */
 }
 
-.doc .admonitionblock > table > tbody > tr {
-  display: flex;
-}
-
 .doc-home .admonitionblock > table > tbody > tr {
   display: flex;
-}
-
-.doc .admonitionblock td.icon {
-  padding-left: 0.1rem;
-  /* padding-right: 0.5rem; */ /* new all-in-one admonition */
 }
 
 .doc-home .admonitionblock td.icon {
   padding-left: 0.1rem;
   margin-top: 25px;
   /* padding-right: 0.5rem; */ /* new all-in-one admonition */
-}
-
-.doc .admonitionblock td.icon i::before {
-  background: no-repeat;
-  content: "";
-  margin-top: -10px;
-  margin-left: 10px;
-  margin-right: 3px;
-  display: block;
-  height: 18px;
-  width: 18px;
 }
 
 .doc-home .admonitionblock td.icon i::before {
@@ -944,23 +915,6 @@ li::marker {
   display: block;
   height: 18px;
   width: 18px;
-}
-
-.doc .admonitionblock td.content {
-  /* border-bottom: 1px solid var(--color-brand-silver); */ /* new all-in-one admonition */
-  /* border-right: 1px solid var(--color-brand-silver); */ /* new all-in-one admonition */
-  /* border-top: 1px solid var(--color-brand-silver); */ /* new all-in-one admonition */
-  flex: 1;
-  font-size: 14px;
-  hyphens: auto;
-  line-height: 1.6;
-  min-width: 0;
-  padding-right: 0.75rem;
-  padding-top: 0.95rem;
-  padding-bottom: 0.95rem;
-  padding-left: 0.3rem;
-  border-radius: 5px;
-  /* border: 2px solid rgba(33, 126, 231, 0.2); */ /* new all-in-one admonition */
 }
 
 .doc-home .admonitionblock td.content {
@@ -978,19 +932,9 @@ li::marker {
   /* border: 2px solid rgba(33, 126, 231, 0.2); */ /* new all-in-one admonition */
 }
 
-.doc .admonitionblock td.content > .title {
-  display: inline;
-  font-style: italic;
-}
-
 .doc-home .admonitionblock td.content > .title {
   display: inline;
   font-style: italic;
-}
-
-.doc .admonitionblock td.content > .title::after {
-  content: "";
-  display: table;
 }
 
 .doc-home .admonitionblock td.content > .title::after {
@@ -998,94 +942,8 @@ li::marker {
   display: table;
 }
 
-.doc .admonitionblock td.content::before {
-  font-weight: var(--weight-medium);
-}
-
 .doc-home .admonitionblock td.content::before {
   font-weight: var(--weight-medium);
-}
-
-.doc .admonitionblock.caution > table {
-  /* background-color: transparent; */
-  /* border: 2px solid rgba(247, 140, 32, 0.2); /* for new all-in-one note */
-  /* border-left: 6px solid #f78c20; /* for new all-in-one note */
-  /* border-radius: 5px; /* for new all-in-one note */
-  /* border-bottom: 2px solid rgba(247, 140, 32, 0.2); */
-  /* border-top: 2px solid rgba(247, 140, 32, 0.2); */
-  /* border-right: 2px solid rgba(247, 140, 32, 0.2); */
-  /* box-shadow: 0.1px 1px 5px 1px #ccc; */
-  background-color: #fef9e5;
-  border: 0 !important;
-  border-radius: 8px;
-  border-left: 0;
-}
-
-.doc .admonitionblock.caution td.icon i::before {
-  background-image: url(../img/Yellow_Alert.svg);
-  vertical-align: middle;
-}
-
-.doc .admonitionblock.caution td.content::before {
-  /* content: "Caution: "; */
-  color: #f78c20;
-}
-
-.doc .admonitionblock.caution td.content {
-  /* border-left: 6px solid #f78c20;
-  border-bottom: 2px solid rgba(163, 93, 255, 0.2);
-  border-top: 2px solid rgba(163, 93, 255, 0.2);
-  border-right: 2px solid rgba(163, 93, 255, 0.2);
-  box-shadow: 0.1px 1px 5px 1px #ccc; */
-}
-
-.doc .admonitionblock.important > table {
-  /* background-color: transparent; */
-  /* border: 2px solid rgba(163, 93, 255, 0.2); /* for new all-in-one note */
-  /* border-left: 6px solid #a35dff; /* for new all-in-one note */
-  /* border-radius: 5px; /* for new all-in-one note */
-  /* border-bottom: 2px solid rgba(163, 93, 255, 0.2); */
-  /* border-top: 2px solid rgba(163, 93, 255, 0.2); */
-  /* border-right: 2px solid rgba(163, 93, 255, 0.2); */
-  /* box-shadow: 0.1px 1px 5px 1px #ccc; */
-  background-color: #f0ebff;
-  border: 0 !important;
-  border-radius: 8px;
-  border-left: 0;
-}
-
-.doc .admonitionblock.important td.icon i::before {
-  background-image: url(../img/Purple_Alert.svg);
-  vertical-align: middle;
-}
-
-.doc .admonitionblock.important td.content::before {
-  /* content: "Important: "; */
-  color: #a35dff;
-}
-
-.doc .admonitionblock.important td.content {
-  /* border-left: 6px solid #a35dff;
-  border-bottom: 2px solid rgba(255, 89, 90, 0.2);
-  border-top: 2px solid rgba(255, 89, 90, 0.2);
-  border-right: 2px solid rgba(255, 89, 90, 0.2);
-  box-shadow: 0.1px 1px 5px 1px #ccc; */
-}
-
-.doc .admonitionblock.note > table {
-  /* background-color: #dee8fa; */
-  /* border: 2px solid rgba(0, 174, 255, 0.2); /* for new all-in-one note */
-  /* border-left: 6px solid #00aeef; /* for new all-in-one note */
-  /* border-radius: 8px; /* for new all-in-one note */
-  /* border-bottom: 2px solid rgba(0, 174, 2319, 0.2);
-  border-top: 2px solid rgba(0, 174, 2319, 0.2);
-  border-right: 2px solid rgba(0, 174, 2319, 0.2);
-  /* box-shadow: 0.1px 1px 5px 1px #ccc; */
-  background-color: #dee8fa;
-  border: 0 !important;
-  border-radius: 8px;
-  border-left: 0;
-  /* height: 52px; */
 }
 
 .doc-home .admonitionblock.note > table {
@@ -1110,12 +968,6 @@ li::marker {
   /* box-shadow: 0.1px 1px 5px 1px #ccc; */
 }
 
-.doc .admonitionblock.note td.icon i::before {
-  background-image: url(../img/Alert_Icon.svg);
-  vertical-align: middle;
-  /* padding-left: 25px; /* for new all-in-one note */
-}
-
 .doc-snippet .admonitionblock.note td.icon i::before {
   background-image: url(../img/info2.svg);
   vertical-align: middle;
@@ -1128,11 +980,6 @@ li::marker {
   padding-left: 25px; /* for new all-in-one note */
 }
 
-.doc .admonitionblock.note td.content::before {
-  /* content: "Note: "; */
-  color: #00aeef;
-}
-
 .doc-snippet .admonitionblock.note td.content::before {
   /* content: "Note: "; */
   color: #00aeef;
@@ -1143,35 +990,12 @@ li::marker {
   color: #00aeef;
 }
 
-.doc .admonitionblock.note td.content {
-  /* border-left: 6px solid #00aeef;
-  border-bottom: 2px solid rgba(0, 174, 2319, 0.2);
-  border-top: 2px solid rgba(0, 174, 2319, 0.2);
-  border-right: 2px solid rgba(0, 174, 2319, 0.2);
-  box-shadow: 0.1px 1px 5px 1px #ccc; */
-}
-
 .doc-home .admonitionblock.note td.content {
   /* border-left: 6px solid #00aeef;
   border-bottom: 2px solid rgba(0, 174, 2319, 0.2);
   border-top: 2px solid rgba(0, 174, 2319, 0.2);
   border-right: 2px solid rgba(0, 174, 2319, 0.2);
   box-shadow: 0.1px 1px 5px 1px #ccc; */
-}
-
-.doc .admonitionblock.tip > table {
-  /* background-color: transparent; */
-  /* border: 2px solid rgba(6, 191, 127, 0.2); /* for new all-in-one note */
-  /* border-left: 6px solid #06bf7f; /* for new all-in-one note */
-  /* border-radius: 5px; /* for new all-in-one note */
-  /* border-bottom: 2px solid rgba(6, 191, 127, 0.2); */
-  /* border-top: 2px solid rgba(6, 191, 127, 0.2); */
-  /* border-right: 2px solid rgba(6, 191, 127, 0.2); */
-  /* box-shadow: 0.1px 1px 5px 1px #ccc; */
-  background-color: #e2f9ef;
-  border: 0 !important;
-  border-radius: 8px;
-  border-left: 0;
 }
 
 .doc-snippet .admonitionblock.tip > table {
@@ -1185,64 +1009,9 @@ li::marker {
   /* box-shadow: 0.1px 1px 5px 1px #ccc; */
 }
 
-.doc .admonitionblock.tip td.icon i::before {
-  background-image: url(../img/Green_Check.svg);
-  vertical-align: middle;
-}
-
-.doc .admonitionblock.tip td.content::before {
-  /* content: "Tip: "; */
-  color: #06bf7f;
-}
-
-.doc .admonitionblock.tip td.content {
-  /* border-left: 6px solid #06bf7f;
-  border-bottom: 2px solid rgba(6, 191, 127, 0.2);
-  border-top: 2px solid rgba(6, 191, 127, 0.2);
-  border-right: 2px solid rgba(6, 191, 127, 0.2);
-  box-shadow: 0.1px 1px 5px 1px #ccc; */
-}
-
-.doc .admonitionblock.warning > table {
-  /* background-color: transparent; */
-  /* border: 2px solid rgba(255, 89, 90, 0.2); /* for new all-in-one note */
-  /* border-left: 6px solid #ff595a; /* for new all-in-one note */
-  /* border-radius: 5px; /* for new all-in-one note */
-  /* border-bottom: 2px solid rgba(255, 89, 90, 0.2); */
-  /* border-top: 2px solid rgba(255, 89, 90, 0.2); */
-  /* border-right: 2px solid rgba(255, 89, 90, 0.2); */
-  /* box-shadow: 0.1px 1px 5px 1px #ccc; */
-  background-color: #feebec;
-  border: 0 !important;
-  border-radius: 8px;
-  border-left: 0;
-}
-
-.doc .admonitionblock.warning td.icon i::before {
-  background-image: url(../img/Red_Alert.svg);
-  vertical-align: middle;
-}
-
 .doc table.tableblock,
 .doc table.tableblock > * > tr > * {
   border-bottom: 1px solid #e1e1e1 !important;
-}
-
-.doc .admonitionblock.warning td.content::before {
-  /* content: "Warning: "; */
-  color: #ff595a;
-}
-
-.doc .admonitionblock.warning td.content {
-  /* border-left: 6px solid #ff595a;
-  border-bottom: 2px solid rgba(254, 201, 67, 0.2);
-  border-top: 2px solid rgba(254, 201, 67, 0.2);
-  border-right: 2px solid rgba(254, 201, 67, 0.2);
-  box-shadow: 0.1px 1px 5px 1px #ccc; */
-}
-
-.doc .admonitionblock td.content > :first-child {
-  margin-top: 0;
 }
 
 /* new admonition blocks - end */
@@ -1459,12 +1228,6 @@ li::marker {
   margin-top: 0;
 }
 
-.doc .sidebarblock {
-  background: var(--sidebar-background);
-  border-radius: 0.75rem;
-  padding: 0.75rem 1.5rem;
-}
-
 .doc-home .sidebarblock {
   background: #e1e1e1;
   background: var(--sidebar-background);
@@ -1472,19 +1235,6 @@ li::marker {
   border: solid 1px lightgrey;
   padding: 0.75rem 1.5rem;
   width: 99.5%;
-}
-
-.doc .sidebarblock > .content > .title {
-  /* font-size: calc(22.5 / var(--rem-base) * 1rem); */
-  font-size: 0.9rem;
-  font-weight: var(--alt-heading-font-weight);
-  line-height: 1.3;
-  margin-bottom: -0.3em;
-  text-align: left;
-}
-
-.doc .sidebarblock > .content > :not(.title):first-child {
-  margin-top: 0;
 }
 
 /* NEEDS REVIEW prevent pre in table from causing article to exceed bounds */

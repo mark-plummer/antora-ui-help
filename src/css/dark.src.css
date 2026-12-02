@@ -3,81 +3,104 @@
    ?color-scheme= param the ThoughtSpot app passes to the in-product Help iframe.
    Step 1: remap the shared CSS variables. Step 2 (below): override hard-coded colors. */
 
+/* Values come from the ThoughtSpot product's Radiant dark tokens (--rd-sys-color-*, [data-theme="dark"]),
+   so the Help frame matches the app. Token names are noted next to each value. */
 :root[data-color-scheme="dark"] {
   color-scheme: dark;
 
   /* base */
-  --body-background: #1b1c1f;
-  --body-font-color: #e3e4e8;
-  --panel-background: #232428;
-  --panel-border-color: #3a3c42;
-  --scrollbar-thumb-color: #55575e;
+  --body-background: #1f2024; /* background-base */
+  --body-font-color: #dfe0e2; /* content-primary */
+  --panel-background: #26282c; /* background-on-base */
+  --panel-border-color: #34363c; /* border-subtle */
+  --scrollbar-thumb-color: #60656c; /* border-bold */
 
   /* navbar */
-  --navbar-button-background: #232428;
-  --navbar-button-border-color: var(--panel-border-color);
-  --navbar-menu-border-color: var(--panel-border-color);
-  --navbar_hover-background: #4e55fd;
-  --navbar-menu_hover-background: #2c2d32;
+  --navbar-button-background: #26282c; /* background-on-base */
+  --navbar-button-border-color: #34363c; /* border-subtle */
+  --navbar-menu-border-color: #34363c; /* border-subtle */
+  --navbar_hover-background: #464a4e; /* background-secondary-hover */
+  --navbar-menu_hover-background: #2f3137; /* background-raised */
 
   /* nav */
-  --nav-background: var(--panel-background);
-  --nav-border-color: #3a3c42;
-  --nav-heading-font-color: #d0d1d6;
-  --nav-muted-color: #a3a5ad;
-  --nav-panel-divider-color: var(--panel-border-color);
-  --nav-secondary-background: #2a2b30;
+  --nav-background: #26282c; /* background-on-base */
+  --nav-border-color: #34363c; /* border-subtle */
+  --nav-heading-font-color: #dfe0e2; /* content-primary */
+  --nav-muted-color: #9c9ea5; /* content-secondary */
+  --nav-panel-divider-color: #34363c; /* border-subtle */
+  --nav-secondary-background: #2f3137; /* background-raised */
 
   /* toolbar */
-  --toolbar-font-color: #a3a5ad;
-  --toolbar-muted-color: #8a8c94;
-  --page-version-menu-background: #2a2b30;
-  --page-version-missing-font-color: #8a8c94;
+  --toolbar-font-color: #9c9ea5; /* content-secondary */
+  --toolbar-muted-color: #60656c; /* content-tertiary */
+  --page-version-menu-background: #2f3137; /* background-raised */
+  --page-version-missing-font-color: #60656c; /* content-tertiary */
 
-  /* admonitions */
-  --caution-color: #b45cb0;
-  --important-color: #e5605f;
-  --note-color: #4a96ef;
-  --tip-color: #4fbb54;
-  --warning-color: #e8932a;
+  /* admonitions (accent text colors) */
+  --caution-color: #b094f8; /* content-accent-purple */
+  --important-color: #f47e89; /* content-accent-red */
+  --note-color: #71a1f4; /* content-accent-blue */
+  --tip-color: #56d3a8; /* content-accent-green */
+  --warning-color: #fcd977; /* content-accent-yellow */
 
   /* doc */
-  --doc-font-color: #d6d7dc;
-  --heading-font-color: #f2f3f5;
-  --link-font-color: #7db4f5;
-  --link_hover-font-color: #a6cdfa;
-  --abstract-background: #2a2b30;
-  --abstract-font-color: #c4c5cb;
-  --caption-font-color: #a3a5ad;
-  --example-background: #232428;
-  --example-border-color: #5d5f66;
-  --kbd-border-color: #55575e;
-  --pre-annotation-font-color: #8a8c94;
-  --quote-border-color: #5d5f66;
-  --quote-font-color: #a3a5ad;
-  --quote-attribution-font-color: #8a8c94;
-  --sidebar-background: #2a2b30;
-  --table-footer-background: linear-gradient(to bottom, #2a2b30 0%, #1b1c1f 100%);
+  --doc-font-color: #dfe0e2; /* content-primary */
+  --heading-font-color: #dfe0e2; /* content-primary */
+  --link-font-color: #71a1f4; /* content-brand */
+  --link_hover-font-color: #9bbcf7;
+  --abstract-background: #2f3137; /* background-raised */
+  --abstract-font-color: #9c9ea5; /* content-secondary */
+  --caption-font-color: #9c9ea5; /* content-secondary */
+  --example-background: #26282c; /* background-on-base */
+  --example-border-color: #60656c; /* border-bold */
+  --kbd-border-color: #60656c; /* border-bold */
+  --pre-annotation-font-color: #9c9ea5; /* content-secondary */
+  --quote-border-color: #60656c; /* border-bold */
+  --quote-font-color: #9c9ea5; /* content-secondary */
+  --quote-attribution-font-color: #60656c; /* content-tertiary */
+  --sidebar-background: #2f3137; /* background-raised */
+  --table-footer-background: linear-gradient(to bottom, #2f3137 0%, #1f2024 100%);
 
   /* footer */
-  --footer-background: #232428;
-  --footer-font-color: #a3a5ad;
-  --footer-link-font-color: #e3e4e8;
+  --footer-background: #26282c; /* background-on-base */
+  --footer-font-color: #9c9ea5; /* content-secondary */
+  --footer-link-font-color: #dfe0e2; /* content-primary */
 
   /* vars-extra */
-  --color-text: #d6d7dc;
-  --color-muted: #a3a5ad;
-  --color-border: #3a3c42;
-  --color-border-table: #3a3c42;
-  --color-shade: #232428;
+  --color-text: #dfe0e2; /* content-primary */
+  --color-muted: #9c9ea5; /* content-secondary */
+  --color-border: #34363c; /* border-subtle */
+  --color-border-table: #34363c; /* border-subtle */
+  --color-shade: #26282c; /* background-on-base */
 
   /* admonition backgrounds */
-  --dark-admon-caution: #2e2340;
-  --dark-admon-important: #2a2440;
-  --dark-admon-note: #1f2c45;
-  --dark-admon-tip: #1b3329;
-  --dark-admon-warning: #40202a;
-  --dark-admon-caution-bg: #3b3320;
+  --dark-admon-caution: #422e75; /* background-accent-purple-subtle */
+  --dark-admon-important: #422e75; /* background-accent-purple-subtle */
+  --dark-admon-note: #082559; /* background-accent-blue / background-information */
+  --dark-admon-tip: #003b26; /* background-accent-green / background-success */
+  --dark-admon-warning: #3d090e; /* background-accent-red / background-failure */
+  --dark-admon-caution-bg: #4f3d09; /* background-accent-yellow / background-warning */
+
+  /* ported components */
+  --nav-item-hover-background: rgba(255, 255, 255, 0.1);
+
+  /* card colors (cards, announce/coming-soon boxes, generic sidebar block, SPOTTER fill): a muted slate blue. Hover is the
+     same hue 5 points lighter; the gradient-box fill is 8 points darker.
+     Earlier tries, for reference: pink #352c33 / #402e38 / #2a2329; glow-blue #263241 / #26384e / #1f2631 */
+  --dark-card-bg: #2e324e;
+  --dark-card-bg-hover: #373c5e;
+  --dark-card-gradient-bg: #1f2234;
+
+  /* Radiance glow: the colored wash at the top of the product's pages. Gradient geometry is the product's
+     "spotter-radiance-background" wash layer (radial colors, positions, and the fade into #1f2024). Alphas are
+     3x the product's wash because the product also layers an animated canvas on top that a static page
+     can't reproduce. Tune the strength by changing the multiplier here. */
+  --dark-glow:
+    radial-gradient(58% 34% at 20% -4%, rgba(45, 220, 177, 0.081), rgba(45, 220, 177, 0.03) 42%, rgba(0, 0, 0, 0) 78%),
+    radial-gradient(66% 38% at 38% -2%, rgba(255, 93, 142, 0.18), rgba(255, 93, 142, 0.072) 36%, rgba(255, 93, 142, 0.024) 62%, rgba(0, 0, 0, 0) 86%),
+    radial-gradient(72% 42% at 62% 2%, rgba(138, 93, 255, 0.201), rgba(138, 93, 255, 0.081) 38%, rgba(138, 93, 255, 0.024) 64%, rgba(0, 0, 0, 0) 88%),
+    radial-gradient(70% 44% at 84% 4%, rgba(39, 140, 255, 0.24), rgba(39, 140, 255, 0.09) 40%, rgba(39, 140, 255, 0.024) 66%, rgba(0, 0, 0, 0) 90%),
+    linear-gradient(rgba(18, 20, 22, 0.08) 0%, rgba(18, 20, 22, 0.24) 38%, rgba(18, 20, 22, 0.62) 70%, #1f2024 100%);
 }
 
 /* ---- Step 2: hard-coded colors that the variables don't reach ---- */
@@ -98,24 +121,66 @@
 }
 
 /* admonitions (note: the "caution" class is yellow in the light scheme, "important" is purple) */
-[data-color-scheme="dark"] .doc .admonitionblock.caution > table { background-color: var(--dark-admon-caution-bg); }
+[data-color-scheme="dark"] .doc .admonitionblock.caution > table {
+  background-color: var(--dark-admon-caution-bg);
+  border-color: #713f12;
+}
 
-[data-color-scheme="dark"] .doc .admonitionblock.important > table { background-color: var(--dark-admon-important); }
+[data-color-scheme="dark"] .doc .admonitionblock.important > table {
+  background-color: var(--dark-admon-important);
+  border-color: #581c87;
+}
 
-[data-color-scheme="dark"] .doc .admonitionblock.note > table { background-color: var(--dark-admon-note); }
+[data-color-scheme="dark"] .doc .admonitionblock.note > table {
+  background-color: var(--dark-admon-note);
+  border-color: #1e3a8a;
+}
 
-[data-color-scheme="dark"] .doc .admonitionblock.tip > table { background-color: var(--dark-admon-tip); }
+[data-color-scheme="dark"] .doc .admonitionblock.tip > table {
+  background-color: var(--dark-admon-tip);
+  border-color: #14532d;
+}
 
-[data-color-scheme="dark"] .doc .admonitionblock.warning > table { background-color: var(--dark-admon-warning); }
+[data-color-scheme="dark"] .doc .admonitionblock.warning > table {
+  background-color: var(--dark-admon-warning);
+  border-color: #7f1d1d;
+}
 
 [data-color-scheme="dark"] .doc .admonitionblock p,
 [data-color-scheme="dark"] .doc .admonitionblock td.content {
   color: var(--doc-font-color);
 }
 
+/* card grids: only the cards themselves are drawn (with their rounded corners). The generic dark rule for
+   `.sidebarblock > .content` adds a border and fill, which would box in the whole row of cards with square corners. */
+[data-color-scheme="dark"] :is(.doc, .doc-home) .sidebarblock:is(.card-link-grid, .card-link-grid-2, .card-link-grid-4) > .content {
+  background: none;
+  border: none;
+}
+
+/* the typed admonitions paint their fill on the table, so the content cell must stay transparent (the generated dark
+   override of the base td.content background would otherwise cover the fill with an opaque gray) */
+[data-color-scheme="dark"] .doc .admonitionblock:is(.note, .tip, .warning, .caution, .important, .spotter) td.content {
+  background: transparent;
+}
+
+/* same for the round icons: the base rule gives the icon element a solid accent background-color (the old label pill),
+   which the light scheme resets with the `background` shorthand. The generated dark override is more specific than that
+   reset, so without this the round icon sits on a colored square. */
+[data-color-scheme="dark"] .doc .admonitionblock:is(.note, .tip, .warning, .caution, .important) td.icon i:is(.icon-note, .icon-tip, .icon-warning, .icon-caution, .icon-important) {
+  background-color: transparent;
+}
+
 /* header / navbar / search */
 [data-color-scheme="dark"] .navbar {
-  background: var(--body-background);
+  background-color: var(--body-background);
+
+  /* the fixed top bar carries the same glow (fixed attachment keeps it seamless with the page behind it) */
+  background-image: var(--dark-glow);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: 100% 560px;
+  box-shadow: 0 1px 0 0 rgba(225, 225, 225, 0.3);
 }
 
 [data-color-scheme="dark"] .navbar-menu,
@@ -167,7 +232,7 @@
 }
 
 [data-color-scheme="dark"] .tooltip .tooltiptext {
-  background-color: #2c2d32;
+  background-color: #2f3137; /* background-raised */
   color: var(--body-font-color);
 }
 
@@ -216,8 +281,8 @@
 }
 
 [data-color-scheme="dark"] .algolia_search_wrapper .hits_parent_container .tag {
-  background-color: #34364a !important;
-  color: #c9cbe0 !important;
+  background-color: #34363c !important; /* background-secondary-action */
+  color: #9c9ea5 !important; /* content-secondary */
 }
 
 [data-color-scheme="dark"] .algolia_search_wrapper .hits_parent_container a:hover {
@@ -232,6 +297,256 @@
 /* body: the base rule is a literal/var fallback pair that the bundle minifier collapses to the literal,
    so set the dark page colors explicitly */
 [data-color-scheme="dark"] body {
-  background: var(--body-background);
+  background-color: var(--body-background);
   color: var(--body-font-color);
+  background-image: var(--dark-glow);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: 100% 560px;
+}
+
+/* Light/dark image pairs: content marks each variant with the light-only / dark-only role, so show only the one
+   that matches the active scheme. (Without this rule both variants display.) */
+:root:not([data-color-scheme="dark"]) .dark-only {
+  display: none;
+}
+
+[data-color-scheme="dark"] .light-only {
+  display: none;
+}
+
+/* Algolia search icons are black SVG backgrounds hosted on thoughtspot.com; lighten them for dark.
+   invert(0.88) turns black into a light gray that matches the product's secondary text. */
+[data-color-scheme="dark"] .algolia_search_wrapper form::before,
+[data-color-scheme="dark"] .algolia_search_wrapper .clear_search,
+[data-color-scheme="dark"] .algolia_search_wrapper a.popout {
+  filter: invert(0.88);
+}
+
+/* The toolbar (breadcrumbs / version picker band) is removed in the dark scheme. The faint divider that used to
+   sit under it now sits under the navbar: the light scheme draws it with a hard-coded #e1e1e1 shadow, which is
+   too bright on dark, so it is drawn at 30% opacity. The layout offsets that assumed the toolbar follow below. */
+[data-color-scheme="dark"] .toolbar {
+  display: none;
+}
+
+/* anchor links: the toolbar is removed in the dark scheme, so only the navbar plus the white-space gap is reserved */
+html[data-color-scheme="dark"] {
+  scroll-padding-top: calc(var(--navbar-height) + var(--anchor-scroll-gap));
+}
+
+/* right-hand "on this page" panel: stick directly under the navbar and use the height the toolbar gave back */
+[data-color-scheme="dark"] .toc.sidebar .toc-menu {
+  top: var(--navbar-height);
+}
+
+[data-color-scheme="dark"] .toc.sidebar .toc-menu ul {
+  max-height: calc(100vh - var(--navbar-height) - 2.5rem);
+}
+
+/* search input: the external stylesheet's default border (#333) all but vanishes against the input fill, so draw a
+   faint light border at rest. It stays quieter than the purple focus outline (#5a5898), which is left as is. */
+[data-color-scheme="dark"] .algolia_search_wrapper input {
+  border-color: rgba(223, 224, 226, 0.18) !important;
+}
+
+/* search clear (X) button: keep the 40px click target but draw a smaller icon, and shift the target right so the
+   icon's right gap matches the magnifier's left gap. The magnifier (form::before, left: 13px) has about 3px of
+   built-in padding, so its visible gap is ~16px. The 40px box centers the 11px icon, so the X's gap is
+   (right offset + 14.5px); 1.5px gives ~16px. */
+[data-color-scheme="dark"] .algolia_search_wrapper .clear_search {
+  background-size: 11px !important;
+  right: 1.5px !important;
+}
+
+/* ---- Ported components (from antora-ui-default): dark-scheme rules ----
+   The default site writes these as [data-theme="dark"]; they are translated to this site's [data-color-scheme="dark"].
+   Colors are the default site's literal dark values; the light-scheme counterparts are in cards.css, admonitions.css,
+   sidebar.css, faq.css and popup-modal.css. */
+
+/* -- cards -- */
+[data-color-scheme="dark"] :is(.doc, .doc-home) .openblock:is(.card-link, .card-link-narrow) > .content:hover::after,
+[data-color-scheme="dark"] :is(.doc, .doc-home) .exampleblock:is(.card-link, .card-link-narrow) > .content:hover::after {
+  background-color: #9fe9ff;
+}
+
+[data-color-scheme="dark"] :is(.doc, .doc-home) .openblock:is(.card-link, .card-link-narrow) .content > .imageblock.dark-only,
+[data-color-scheme="dark"] :is(.doc, .doc-home) .exampleblock:is(.card-link, .card-link-narrow) .content > .imageblock.dark-only,
+[data-color-scheme="dark"] :is(.doc, .doc-home) .openblock.card-link-ext .content > .imageblock.dark-only,
+[data-color-scheme="dark"] :is(.doc, .doc-home) .exampleblock.card-link-ext .content > .imageblock.dark-only {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+}
+
+[data-color-scheme="dark"] :is(.doc, .doc-home) .openblock:is(.card-link, .card-link-narrow) > .content,
+[data-color-scheme="dark"] :is(.doc, .doc-home) .exampleblock:is(.card-link, .card-link-narrow) > .content {
+  background: var(--dark-card-bg);
+}
+
+[data-color-scheme="dark"] :is(.doc, .doc-home) .openblock:is(.card-link, .card-link-narrow) > .content:hover,
+[data-color-scheme="dark"] :is(.doc, .doc-home) .exampleblock:is(.card-link, .card-link-narrow) > .content:hover {
+  background: var(--dark-card-bg-hover);
+  border-color: #9fe9ff;
+}
+
+[data-color-scheme="dark"] :is(.doc, .doc-home) .openblock:is(.card-link, .card-link-narrow) .content > .paragraph + .paragraph,
+[data-color-scheme="dark"] :is(.doc, .doc-home) .exampleblock:is(.card-link, .card-link-narrow) .content > .paragraph + .paragraph {
+  color: #9e9e9e;
+}
+
+[data-color-scheme="dark"] :is(.doc, .doc-home) .openblock.card-link-ext > .content:hover::after,
+[data-color-scheme="dark"] :is(.doc, .doc-home) .exampleblock.card-link-ext > .content:hover::after {
+  background-color: #9fe9ff;
+}
+
+[data-color-scheme="dark"] :is(.doc, .doc-home) .openblock.card-link-ext > .content:hover,
+[data-color-scheme="dark"] :is(.doc, .doc-home) .exampleblock.card-link-ext > .content:hover {
+  background: var(--dark-card-bg-hover);
+  border-color: #9fe9ff;
+}
+
+[data-color-scheme="dark"] :is(.doc, .doc-home) .openblock.card-link-ext > .content,
+[data-color-scheme="dark"] :is(.doc, .doc-home) .exampleblock.card-link-ext > .content {
+  background: var(--dark-card-bg);
+}
+
+[data-color-scheme="dark"] :is(.doc, .doc-home) .openblock.card-link-ext .content > .paragraph + .paragraph,
+[data-color-scheme="dark"] :is(.doc, .doc-home) .exampleblock.card-link-ext .content > .paragraph + .paragraph {
+  color: #9e9e9e;
+}
+
+[data-color-scheme="dark"] :is(.doc, .doc-home) .sidebarblock.card-link-grid,
+[data-color-scheme="dark"] :is(.doc, .doc-home) .sidebarblock.card-link-grid > .content {
+  background: none;
+}
+
+[data-color-scheme="dark"] :is(.doc, .doc-home) .sidebarblock.card-link-grid-2,
+[data-color-scheme="dark"] :is(.doc, .doc-home) .sidebarblock.card-link-grid-2 > .content {
+  background: none;
+}
+
+[data-color-scheme="dark"] :is(.doc, .doc-home) .sidebarblock.card-link-grid-4,
+[data-color-scheme="dark"] :is(.doc, .doc-home) .sidebarblock.card-link-grid-4 > .content {
+  background: none;
+}
+
+[data-color-scheme="dark"] :is(.doc, .doc-home) .openblock.card-gradient-box,
+[data-color-scheme="dark"] :is(.doc, .doc-home) .exampleblock.card-gradient-box {
+  background: linear-gradient(180deg, #00d2ff 0%, #00d2ff 20%, #33c 100%);
+}
+
+[data-color-scheme="dark"] :is(.doc, .doc-home) .openblock.card-gradient-box > .content,
+[data-color-scheme="dark"] :is(.doc, .doc-home) .exampleblock.card-gradient-box > .content {
+  background: var(--dark-card-gradient-bg);
+}
+
+[data-color-scheme="dark"] :is(.doc, .doc-home) .openblock:is(.card-box, .card-box-narrow) > .content {
+  background: var(--dark-card-bg);
+}
+
+[data-color-scheme="dark"] :is(.doc, .doc-home) .openblock:is(.card-box, .card-box-narrow) .content > .paragraph + .paragraph {
+  color: #9e9e9e;
+}
+
+[data-color-scheme="dark"] :is(.doc, .doc-home) .exampleblock:is(.card-box, .card-box-narrow) > .content {
+  background: var(--dark-card-bg);
+}
+
+[data-color-scheme="dark"] :is(.doc, .doc-home) .exampleblock:is(.card-box, .card-box-narrow) .content > .paragraph + .paragraph {
+  color: #9e9e9e;
+}
+
+/* -- ann -- */
+[data-color-scheme="dark"] :is(.doc, .doc-home) .openblock.announce-box,
+[data-color-scheme="dark"] :is(.doc, .doc-home) .openblock.announce-box-narrow {
+  background:
+    linear-gradient(var(--dark-card-bg), var(--dark-card-bg)) padding-box,
+    linear-gradient(180deg, #00d2ff 0%, #33c 100%) border-box;
+}
+
+[data-color-scheme="dark"] :is(.doc, .doc-home) .openblock.announce-box .paragraph + .paragraph,
+[data-color-scheme="dark"] :is(.doc, .doc-home) .openblock.announce-box-narrow .paragraph + .paragraph {
+  color: #9e9e9e;
+}
+
+[data-color-scheme="dark"] :is(.doc, .doc-home) .openblock.announce-box > .title,
+[data-color-scheme="dark"] :is(.doc, .doc-home) .openblock.announce-box-narrow > .title {
+  background-image: linear-gradient(120.62deg, #fff 39.59%, #80e9ff 84.18%, #00d2ff 128.76%);
+}
+
+[data-color-scheme="dark"] :is(.doc, .doc-home) .openblock.announce-box > .title::before,
+[data-color-scheme="dark"] :is(.doc, .doc-home) .openblock.announce-box-narrow > .title::before {
+  background-image: url(../img/megaphone-dark.svg);
+}
+
+[data-color-scheme="dark"] :is(.doc, .doc-home) .openblock.coming-soon-box,
+[data-color-scheme="dark"] :is(.doc, .doc-home) .openblock.coming-soon-box-narrow {
+  background:
+    linear-gradient(var(--dark-card-bg), var(--dark-card-bg)) padding-box,
+    linear-gradient(180deg, #00d2ff 0%, #33c 100%) border-box;
+}
+
+[data-color-scheme="dark"] :is(.doc, .doc-home) .openblock.coming-soon-box .paragraph + .paragraph,
+[data-color-scheme="dark"] :is(.doc, .doc-home) .openblock.coming-soon-box-narrow .paragraph + .paragraph {
+  color: #9e9e9e;
+}
+
+[data-color-scheme="dark"] :is(.doc, .doc-home) .openblock.coming-soon-box > .title,
+[data-color-scheme="dark"] :is(.doc, .doc-home) .openblock.coming-soon-box-narrow > .title {
+  background-image: linear-gradient(120.62deg, #fff 39.59%, #80e9ff 84.18%, #00d2ff 128.76%);
+}
+
+[data-color-scheme="dark"] :is(.doc, .doc-home) .openblock.coming-soon-box > .title::before,
+[data-color-scheme="dark"] :is(.doc, .doc-home) .openblock.coming-soon-box-narrow > .title::before {
+  background-image: url(../img/calendar-check-dark.svg);
+}
+
+/* -- adm -- (per-type fills/borders are set with the other admonition rules above; only SPOTTER and extras here) */
+
+[data-color-scheme="dark"] .doc .admonitionblock.spotter {
+  background: linear-gradient(180deg, #00d2ff 0%, #33c 100%);
+}
+
+[data-color-scheme="dark"] .doc .admonitionblock.spotter > table {
+  background: var(--dark-card-bg);
+}
+
+[data-color-scheme="dark"] .doc .admonitionblock.spotter td.icon i.icon-spotter {
+  background-image: url(../img/Spotter_Dark.svg);
+}
+
+[data-color-scheme="dark"] .doc .admonitionblock.announce td.content h2 {
+  color: inherit;
+}
+
+[data-color-scheme="dark"] .doc .admonitionblock.announce td.content p {
+  color: inherit;
+}
+
+/* -- side -- */
+[data-color-scheme="dark"] .doc .sidebarblock > .content {
+  background: var(--dark-card-bg);
+}
+
+/* -- faq -- */
+[data-color-scheme="dark"] .faq .dlist dl {
+  border-bottom-color: #424245;
+}
+
+[data-color-scheme="dark"] .faq .dlist dt {
+  border-top-color: #424245;
+  color: #f5f5f7;
+}
+
+[data-color-scheme="dark"] .faq .dlist dt::after {
+  border-color: #f5f5f7;
+}
+
+[data-color-scheme="dark"] .faq .dlist dd p {
+  color: #a1a1a6;
+}
+
+/* -- popup -- */
+:root[data-color-scheme="dark"] .popup-modal-overlay .popup-modal {
+  background: var(--panel-background);
 }

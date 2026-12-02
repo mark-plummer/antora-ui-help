@@ -1,0 +1,66 @@
+/* Ported from antora-ui-default (src/css/doc.css: numbered steps with circled numbers) so the in-product Help matches the main docs site.
+   Dark-scheme overrides for these rules live in dark.src.css ("Ported components"). */
+
+.doc .olist.arabic > ol {
+  list-style: none;
+  padding: 0;
+  counter-reset: step-counter;
+}
+
+.doc .olist.arabic > ol > li {
+  counter-increment: step-counter;
+  position: relative;
+  padding-left: 2.75rem;
+  padding-bottom: 1.5rem;
+}
+
+.doc .olist.arabic > ol > li > .paragraph:first-child,
+.doc .olist.arabic > ol > li > p:first-child {
+  margin-top: 0;
+}
+
+.doc .olist.arabic > ol > li > .paragraph:first-child > p {
+  padding-top: 0;
+}
+
+.doc .olist.arabic > ol > li + li {
+  margin-top: 0;
+}
+
+.doc .olist.arabic > ol > li:last-child {
+  padding-bottom: 0;
+}
+
+.doc .olist.arabic {
+  margin-bottom: 1.5rem;
+}
+
+.doc .olist.arabic > ol > li::before {
+  content: counter(step-counter);
+  position: absolute;
+  left: 0;
+  top: -2px;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(12 / var(--rem-base) * 1rem);
+  font-weight: var(--body-font-weight-bold);
+  color: var(--doc-font-color);
+  background: var(--panel-border-color);
+  box-sizing: border-box;
+  z-index: 1;
+}
+
+.doc .olist.arabic > ol > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(0.875rem - 0.5px);
+  top: 1.75rem;
+  bottom: 0;
+  width: 0;
+  border-left: 1.5px dashed var(--panel-border-color);
+}

@@ -1,0 +1,410 @@
+/* Ported from antora-ui-default (src/css/doc.css: admonitions, incl. the SPOTTER: admonition) so the in-product Help matches the main docs site.
+   Dark-scheme overrides for these rules live in dark.src.css ("Ported components"). */
+
+.doc .admonitionblock {
+  margin: 1.4rem 0 0;
+}
+
+.doc .admonitionblock p,
+.doc .admonitionblock td.content {
+  font-size: calc(14 / var(--rem-base) * 1rem);
+}
+
+.doc .admonitionblock td.content > :not(.title):first-child,
+.doc .admonitionblock td.content > .title + * {
+  margin-top: 0;
+}
+
+.doc .admonitionblock td.content pre {
+  font-size: calc(15 / var(--rem-base) * 1rem);
+}
+
+.doc .admonitionblock > table {
+  table-layout: fixed;
+  position: relative;
+  width: 100%;
+}
+
+.doc .admonitionblock td.content {
+  padding: 1rem 1rem 0.75rem 0.5rem;
+  background: var(--admonition-background);
+  width: 100%;
+  word-wrap: anywhere;
+}
+
+.doc .admonitionblock td.icon {
+  font-size: calc(15 / var(--rem-base) * 1rem);
+  left: 0;
+  line-height: 1;
+  padding: 0;
+  position: absolute;
+  top: 0;
+  transform: translate(-0.5rem, -50%);
+}
+
+.doc .admonitionblock td.icon i {
+  align-items: center;
+  border-radius: 0.45rem;
+  display: inline-flex;
+  filter: initial;
+  height: 1.25rem;
+  padding: 0 0.5rem;
+  vertical-align: initial;
+  width: fit-content;
+}
+
+.doc .admonitionblock td.icon i::after {
+  content: attr(title);
+  font-weight: var(--admonition-label-font-weight);
+  font-style: normal;
+  text-transform: uppercase;
+}
+
+.doc .admonitionblock td.icon i.icon-caution {
+  background-color: var(--caution-color);
+  color: var(--caution-on-color);
+}
+
+.doc .admonitionblock.note td.icon i.icon-note,
+.doc .admonitionblock.tip td.icon i.icon-tip,
+.doc .admonitionblock.warning td.icon i.icon-warning,
+.doc .admonitionblock.caution td.icon i.icon-caution,
+.doc .admonitionblock.important td.icon i.icon-important {
+  margin-top: 0.05rem;
+}
+
+.doc .admonitionblock.caution > table {
+  position: static;
+  background: #fefce8;
+  border: 1px solid #fef08a;
+  border-collapse: separate;
+  border-radius: 1rem;
+  overflow: hidden;
+  width: 100%;
+}
+
+.doc .admonitionblock.caution td.icon {
+  display: table-cell;
+  position: static;
+  transform: none;
+  left: auto;
+  top: auto;
+  padding: 0.875rem 0 0.875rem 1rem;
+  vertical-align: top;
+  width: 2rem;
+}
+
+.doc .admonitionblock.caution td.icon i.icon-caution {
+  background: url(../img/Yellow_Alert.svg) no-repeat center / contain;
+  color: transparent;
+  width: 1.125rem;
+  height: 1.125rem;
+  min-width: 1.125rem;
+  padding: 0;
+  border-radius: 0;
+  display: inline-block;
+  font-size: 0;
+}
+
+.doc .admonitionblock.caution td.icon i.icon-caution::after {
+  content: none;
+}
+
+.doc .admonitionblock.caution td.content {
+  background: transparent;
+  padding: 0.875rem 1rem;
+  vertical-align: top;
+}
+
+.doc .admonitionblock.caution td.content::before {
+  display: none;
+}
+
+.doc .admonitionblock td.icon i.icon-important {
+  background-color: var(--important-color);
+  color: var(--important-on-color);
+}
+
+.doc .admonitionblock.important > table {
+  position: static;
+  background: #faf5ff;
+  border: 1px solid #e9d5ff;
+  border-collapse: separate;
+  border-radius: 1rem;
+  overflow: hidden;
+  width: 100%;
+}
+
+.doc .admonitionblock.important td.icon {
+  display: table-cell;
+  position: static;
+  transform: none;
+  left: auto;
+  top: auto;
+  padding: 0.875rem 0 0.875rem 1rem;
+  vertical-align: top;
+  width: 2rem;
+}
+
+.doc .admonitionblock.important td.icon i.icon-important {
+  background: url(../img/Purple_Alert.svg) no-repeat center / contain;
+  color: transparent;
+  width: 1.125rem;
+  height: 1.125rem;
+  min-width: 1.125rem;
+  padding: 0;
+  border-radius: 0;
+  display: inline-block;
+  font-size: 0;
+}
+
+.doc .admonitionblock.important td.icon i.icon-important::after {
+  content: none;
+}
+
+.doc .admonitionblock.important td.content {
+  background: transparent;
+  padding: 0.875rem 1rem;
+  vertical-align: top;
+}
+
+.doc .admonitionblock.important td.content::before {
+  display: none;
+}
+
+.doc .admonitionblock.spotter {
+  padding: 1px;
+  border-radius: 1rem;
+  background: linear-gradient(180deg, #00d2ff 0%, #00d2ff 40%, #33c 100%);
+}
+
+.doc .admonitionblock.spotter > table {
+  position: static;
+  background: #fff;
+  border: none;
+  border-collapse: separate;
+  border-radius: calc(1rem - 1px);
+  overflow: hidden;
+  width: 100%;
+}
+
+.doc .admonitionblock.spotter td.icon {
+  display: table-cell;
+  position: static;
+  transform: none;
+  left: auto;
+  top: auto;
+  padding: 0.875rem 1.5rem 0.875rem 1rem;
+  vertical-align: middle;
+  width: 2rem;
+}
+
+.doc .admonitionblock.spotter td.icon i.icon-spotter {
+  background: url(../img/Spot.svg) no-repeat center / contain;
+  color: transparent;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0;
+  border-radius: 0;
+  display: inline-block;
+  font-size: 0;
+  margin-top: 0;
+}
+
+.doc .admonitionblock.spotter td.icon i.icon-spotter::after {
+  content: none;
+}
+
+.doc .admonitionblock.spotter td.content {
+  background: transparent;
+  padding: 1rem 0.875rem;
+  vertical-align: middle;
+}
+
+.doc .admonitionblock.spotter td.content::before {
+  display: none;
+}
+
+.doc .admonitionblock td.icon i.icon-note {
+  background-color: var(--note-color);
+  color: var(--note-on-color);
+}
+
+.doc .admonitionblock.note > table {
+  position: static;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-collapse: separate;
+  border-radius: 1rem;
+  overflow: hidden;
+  width: 100%;
+}
+
+.doc .admonitionblock.note td.icon {
+  display: table-cell;
+  position: static;
+  transform: none;
+  left: auto;
+  top: auto;
+  padding: 0.875rem 0 0.875rem 1rem;
+  vertical-align: top;
+  width: 2rem;
+}
+
+.doc .admonitionblock.note td.icon i.icon-note {
+  background: url(../img/Alert_Icon.svg) no-repeat center / contain;
+  color: transparent;
+  width: 1.125rem;
+  height: 1.125rem;
+  min-width: 1.125rem;
+  padding: 0;
+  border-radius: 0;
+  display: inline-block;
+  font-size: 0;
+}
+
+.doc .admonitionblock.note td.icon i.icon-note::after {
+  content: none;
+}
+
+.doc .admonitionblock.note td.content {
+  background: transparent;
+  padding: 0.875rem 1rem;
+  vertical-align: top;
+}
+
+.doc .admonitionblock.note td.content::before {
+  display: none;
+}
+
+.doc .admonitionblock td.icon i.icon-tip {
+  background-color: var(--tip-color);
+  color: var(--tip-on-color);
+}
+
+.doc .admonitionblock td.icon i.icon-warning {
+  background-color: var(--warning-color);
+  color: var(--warning-on-color);
+}
+
+.doc .admonitionblock.warning > table {
+  position: static;
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  border-collapse: separate;
+  border-radius: 1rem;
+  overflow: hidden;
+  width: 100%;
+}
+
+.doc .admonitionblock.warning td.icon {
+  display: table-cell;
+  position: static;
+  transform: none;
+  left: auto;
+  top: auto;
+  padding: 0.875rem 0 0.875rem 1rem;
+  vertical-align: top;
+  width: 2rem;
+}
+
+.doc .admonitionblock.warning td.icon i.icon-warning {
+  background: url(../img/Red_Alert.svg) no-repeat center / contain;
+  color: transparent;
+  width: 1.125rem;
+  height: 1.125rem;
+  min-width: 1.125rem;
+  padding: 0;
+  border-radius: 0;
+  display: inline-block;
+  font-size: 0;
+}
+
+.doc .admonitionblock.warning td.icon i.icon-warning::after {
+  content: none;
+}
+
+.doc .admonitionblock.warning td.content {
+  background: transparent;
+  padding: 0.875rem 1rem;
+  vertical-align: top;
+}
+
+.doc .admonitionblock.warning td.content::before {
+  display: none;
+}
+
+.doc .admonitionblock.tip > table {
+  position: static;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-collapse: separate;
+  border-radius: 1rem;
+  overflow: hidden;
+  width: 100%;
+}
+
+.doc .admonitionblock.tip td.icon {
+  display: table-cell;
+  position: static;
+  transform: none;
+  left: auto;
+  top: auto;
+  padding: 0.875rem 0 0.875rem 1rem;
+  vertical-align: top;
+  width: 2rem;
+}
+
+.doc .admonitionblock.tip td.icon i.icon-tip {
+  background: url(../img/Green_Check.svg) no-repeat center / contain;
+  color: transparent;
+  width: 1.125rem;
+  height: 1.125rem;
+  min-width: 1.125rem;
+  padding: 0;
+  border-radius: 0;
+  display: inline-block;
+  font-size: 0;
+}
+
+.doc .admonitionblock.tip td.icon i.icon-tip::after {
+  content: none;
+}
+
+.doc .admonitionblock.tip td.content {
+  background: transparent;
+  padding: 0.875rem 1rem;
+  vertical-align: top;
+}
+
+.doc .admonitionblock.tip td.content::before {
+  display: none;
+}
+
+.doc .ulist .listingblock,
+.doc .olist .listingblock,
+.doc .admonitionblock .listingblock {
+  padding: 0;
+}
+
+.doc .admonitionblock .title,
+.doc .exampleblock .title,
+.doc .imageblock .title,
+.doc .literalblock .title,
+.doc .listingblock .title,
+.doc .openblock .title,
+.doc .videoblock .title,
+.doc table.tableblock caption {
+  color: var(--caption-font-color);
+  font-size: calc(16 / var(--rem-base) * 1rem);
+  font-style: var(--caption-font-style);
+  font-weight: var(--caption-font-weight);
+  hyphens: none;
+  letter-spacing: 0.01em;
+  padding-bottom: 0.075rem;
+}
+
+.doc .admonitionblock .title {
+  font-style: normal;
+}

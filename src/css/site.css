@@ -29,5 +29,12 @@
 @import "home.css";
 @import "site-extra.css";
 @import "snippet.css";
+@import "cards.css";
+@import "admonitions.css";
+@import "steps.css";
+@import "sidebar.css";
+@import "tabs.css";
+@import "faq.css";
+@import "popup-modal.css";
 @import "dark.css";
 /* @import "vendor/docsearch.css"; */

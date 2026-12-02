@@ -6,5 +6,6 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 99px; /* changed 9/27 to fix anchor links */
+  /* room for the fixed navbar + toolbar, plus a little white space above the anchor target */
+  scroll-padding-top: calc(var(--navbar-height) + var(--toolbar-height) + var(--anchor-scroll-gap));
 }

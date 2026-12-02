@@ -10,6 +10,9 @@ css:
 js:
   - target: site
     contents: '+([0-9])-*.js'
+  # FAQ, popup-modal and [tabs] behavior. Loaded on its own (defer) from head-scripts.hbs because the layouts
+  # the Help site uses never include the footer scripts, so site.js is not loaded on those pages.
+  - target: components
   - target: vendor/jquery
     require: jquery/dist/jquery.min.js
 #    vfs.src(require.resolve('jquery/dist/jquery.min.js'), opts).pipe(concat('js/vendor/jquery.js')),
