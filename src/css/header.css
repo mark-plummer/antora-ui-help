@@ -22,7 +22,11 @@ body.snippet {
 
 .navbar {
   /* background: var(--thoughtspot-blue); */
-  background: #ffff;
+  background-color: #fff;
+  background-image: var(--light-glow);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: 100% 560px;
   /* background: linear-gradient(89deg, rgba(68, 68, 68, 1) 0%, rgba(78, 85, 253, 1) 15%, rgba(78, 85, 253, 1) 50%, rgba(71, 74, 130, 1) 85%, rgba(68, 68, 68, 1) 100%); */
   color: var(--navbar-font-color);
   font-size: calc(16 / var(--rem-base) * 1rem);

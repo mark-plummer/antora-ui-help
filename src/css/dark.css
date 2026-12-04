@@ -111,6 +111,11 @@
 }
 }
 
+/* from body.css */
+html[data-color-scheme="dark"] body {
+  background-color: #1f2024;
+}
+
 /* from nav.css */
 [data-color-scheme="dark"] .nav {
   background: #26282c;

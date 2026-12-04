@@ -9,3 +9,12 @@ html {
   /* room for the fixed navbar + toolbar, plus a little white space above the anchor target */
   scroll-padding-top: calc(var(--navbar-height) + var(--toolbar-height) + var(--anchor-scroll-gap));
 }
+
+/* light mode: product-style colored wash at the top of the page (dark mode overrides this in dark.css) */
+html body {
+  background-color: var(--body-background);
+  background-image: var(--light-glow);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: 100% 560px;
+}
