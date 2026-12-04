@@ -323,40 +323,10 @@
   filter: invert(0.88);
 }
 
-/* The toolbar (breadcrumbs / version picker band) is removed in the dark scheme. The faint divider that used to
-   sit under it now sits under the navbar: the light scheme draws it with a hard-coded #e1e1e1 shadow, which is
-   too bright on dark, so it is drawn at 30% opacity. The layout offsets that assumed the toolbar follow below. */
-[data-color-scheme="dark"] .toolbar {
-  display: none;
-}
-
-/* anchor links: the toolbar is removed in the dark scheme, so only the navbar plus the white-space gap is reserved */
-html[data-color-scheme="dark"] {
-  scroll-padding-top: calc(var(--navbar-height) + var(--anchor-scroll-gap));
-}
-
-/* right-hand "on this page" panel: stick directly under the navbar and use the height the toolbar gave back */
-[data-color-scheme="dark"] .toc.sidebar .toc-menu {
-  top: var(--navbar-height);
-}
-
-[data-color-scheme="dark"] .toc.sidebar .toc-menu ul {
-  max-height: calc(100vh - var(--navbar-height) - 2.5rem);
-}
-
 /* search input: the external stylesheet's default border (#333) all but vanishes against the input fill, so draw a
    faint light border at rest. It stays quieter than the purple focus outline (#5a5898), which is left as is. */
 [data-color-scheme="dark"] .algolia_search_wrapper input {
   border-color: rgba(223, 224, 226, 0.18) !important;
-}
-
-/* search clear (X) button: keep the 40px click target but draw a smaller icon, and shift the target right so the
-   icon's right gap matches the magnifier's left gap. The magnifier (form::before, left: 13px) has about 3px of
-   built-in padding, so its visible gap is ~16px. The 40px box centers the 11px icon, so the X's gap is
-   (right offset + 14.5px); 1.5px gives ~16px. */
-[data-color-scheme="dark"] .algolia_search_wrapper .clear_search {
-  background-size: 11px !important;
-  right: 1.5px !important;
 }
 
 /* ---- Ported components (from antora-ui-default): dark-scheme rules ----

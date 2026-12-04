@@ -16,7 +16,8 @@ html {
 .toc.sidebar .toc-menu {
   margin-right: 0.75rem;
   position: sticky;
-  top: var(--toc-top);
+  /* the toolbar is removed, so stick directly under the navbar */
+  top: var(--navbar-height);
 }
 
 .toc .toc-menu h3 {
@@ -44,7 +45,7 @@ html {
 }
 
 .toc.sidebar .toc-menu ul {
-  max-height: var(--toc-height);
+  max-height: calc(100vh - var(--navbar-height) - 2.5rem);
   overflow-y: auto;
   scrollbar-width: none;
 }

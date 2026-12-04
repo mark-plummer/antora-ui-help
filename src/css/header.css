@@ -27,6 +27,7 @@ body.snippet {
   background-attachment: fixed;
   background-repeat: no-repeat;
   background-size: 100% 560px;
+  box-shadow: 0 1px 0 0 rgba(0, 0, 0, 0.2);
   /* background: linear-gradient(89deg, rgba(68, 68, 68, 1) 0%, rgba(78, 85, 253, 1) 15%, rgba(78, 85, 253, 1) 50%, rgba(71, 74, 130, 1) 85%, rgba(68, 68, 68, 1) 100%); */
   color: var(--navbar-font-color);
   font-size: calc(16 / var(--rem-base) * 1rem);
@@ -538,3 +539,12 @@ body.snippet {
 }
 
 /* ss360 css - end */
+
+/* search clear (X) button: keep the 40px click target but draw a smaller icon, and shift the target right so the
+   icon's right gap matches the magnifier's left gap. The magnifier (form::before, left: 13px) has about 3px of
+   built-in padding, so its visible gap is ~16px. The 40px box centers the 11px icon, so the X's gap is
+   (right offset + 14.5px); 1.5px gives ~16px. */
+.algolia_search_wrapper .clear_search {
+  background-size: 11px !important;
+  right: 1.5px !important;
+}

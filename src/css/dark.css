@@ -716,24 +716,8 @@ html[data-color-scheme="dark"] body {
 [data-color-scheme="dark"] .algolia_search_wrapper a.popout {
   filter: invert(0.88);
 }
-[data-color-scheme="dark"] .toolbar {
-  display: none;
-}
-html[data-color-scheme="dark"] {
-  scroll-padding-top: calc(calc(63 / 18 * 1rem) + 1.25rem);
-}
-[data-color-scheme="dark"] .toc.sidebar .toc-menu {
-  top: calc(63 / 18 * 1rem);
-}
-[data-color-scheme="dark"] .toc.sidebar .toc-menu ul {
-  max-height: calc(100vh - calc(63 / 18 * 1rem) - 2.5rem);
-}
 [data-color-scheme="dark"] .algolia_search_wrapper input {
   border-color: rgba(223, 224, 226, 0.18) !important;
-}
-[data-color-scheme="dark"] .algolia_search_wrapper .clear_search {
-  background-size: 11px !important;
-  right: 1.5px !important;
 }
 [data-color-scheme="dark"] :is(.doc, .doc-home) .openblock:is(.card-link, .card-link-narrow) > .content:hover::after,
 [data-color-scheme="dark"] :is(.doc, .doc-home) .exampleblock:is(.card-link, .card-link-narrow) > .content:hover::after {
