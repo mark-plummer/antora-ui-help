@@ -2,7 +2,9 @@
   /* Color scheme handoff from the ThoughtSpot app (SCAL-344630).
      The app appends ?color-scheme=light|dark to the Help iframe URL. Keep the value in
      sessionStorage so links clicked inside the frame stay in the same scheme. Only the
-     values light and dark are valid. Runs in <head> so the first paint is already correct. */
+     values light and dark are valid. If the param is missing the result is light, unless the
+     user arrived from another Help page (same-origin referrer), in which case the stored value
+     is reused. Runs in <head> so the first paint is already correct. */
   (function () {
     var scheme = null;
     try {
@@ -11,7 +13,17 @@
         scheme = m[1];
         try { window.sessionStorage.setItem('color-scheme', scheme); } catch (e) {}
       } else {
-        try { scheme = window.sessionStorage.getItem('color-scheme'); } catch (e) {}
+        // No param: only reuse the stored scheme when navigating within Help (same-origin
+        // referrer). A fresh open from the parent app without the param must be light.
+        var internal = false;
+        try {
+          internal = !!document.referrer && new URL(document.referrer).origin === window.location.origin;
+        } catch (e) {}
+        if (internal) {
+          try { scheme = window.sessionStorage.getItem('color-scheme'); } catch (e) {}
+        } else {
+          try { window.sessionStorage.removeItem('color-scheme'); } catch (e) {}
+        }
       }
     } catch (e) {}
     if (scheme !== 'dark') scheme = 'light';
