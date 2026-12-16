@@ -20,11 +20,6 @@
       document.body.classList.remove('popup-modal-locked')
     }
 
-    function open () {
-      overlay.classList.add('is-open')
-      document.body.classList.add('popup-modal-locked')
-    }
-
     closeBtn.addEventListener('click', close)
 
     overlay.addEventListener('click', function (e) {
@@ -35,10 +30,7 @@
       if (e.key === 'Escape' && overlay.classList.contains('is-open')) close()
     })
 
-    // double rAF ensures the initial (closed) state paints before the
-    // is-open class is added, so the opening transition actually plays
-    window.requestAnimationFrame(function () {
-      window.requestAnimationFrame(open)
-    })
+    // In-product Help never auto-opens this popup (it is a docs-site announcement), so open() is not called.
+    // The markup is still wrapped: the overlay is visibility:hidden unless it has .is-open, which hides the content.
   })
 })()
